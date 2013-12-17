@@ -17,12 +17,34 @@ or
 
 ### Usage
 
+To get started simply require the rally module and instantiate it with your options:
+
+```javascript
+var rally = require('rally'),
+    restApi = rally({
+        user: 'userName', //defaults to process.env.RALLY_USERNAME
+        pass: 'password', //defaults to process.env.RALLY_PASSWORD
+        apiVersion: 'v2.0', //this is the default and may be omitted
+        server: 'https://rally1.rallydev.com',  //this is the default and may be omitted
+        requestOptions: {
+            headers: {
+                'X-RallyIntegrationName': 'My cool node.js program',
+                'X-RallyIntegrationVendor': 'My company',
+                'X-RallyIntegrationVersion': '1.0'
+            },
+            //any additional request options (proxy options, etc.)     
+        }
+    });
+```
+
+The excellent [request](https://github.com/mikeal/requesthttps://github.com/mikeal/request) module is used for all underlying i/o.
+
 ### Examples
 
 The following code illustrates how to create, read, update, and delete a defect using the toolkit in a promise-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its callback-style counterpart.
 
 ```javascript
-var rally = require('..'),
+var rally = require('rally'),
     restApi = rally(),
     refUtils = rally.util.ref;
 
@@ -85,7 +107,7 @@ createDefect()
 The following code illustrates how to query for open defects using the toolkit in a callback-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its promise-style counterpart.
 
 ```javascript
-var rally = require('..'),
+var rally = require('rally'),
     restApi = rally(),
     queryUtils = rally.util.query;
 
