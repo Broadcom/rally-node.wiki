@@ -28,20 +28,111 @@ var rally = require('rally'),
         server: 'https://rally1.rallydev.com',  //this is the default and may be omitted
         requestOptions: {
             headers: {
-                'X-RallyIntegrationName': 'My cool node.js program',
-                'X-RallyIntegrationVendor': 'My company',
-                'X-RallyIntegrationVersion': '1.0'
+                'X-RallyIntegrationName': 'My cool node.js program',  //while optional, it is good practice to
+                'X-RallyIntegrationVendor': 'My company',             //provide this header information
+                'X-RallyIntegrationVersion': '1.0'                    
             },
-            //any additional request options (proxy options, etc.)     
+            //any additional request options (proxy options, timeouts, etc.)     
         }
     });
 ```
 
-The excellent [request](https://github.com/mikeal/requesthttps://github.com/mikeal/request) module is used for all underlying i/o.
+Most of the parameters above have sane defaults and may be omitted.  The requestOptions will be passed through to the excellent [request](https://github.com/mikeal/requesthttps://github.com/mikeal/request) module, which is used internally for all underlying i/o.
 
-### Examples
+The toolkit exposes create, get, update, delete and query methods for interacting with Rally.  All methods return promises and also accept a standard node-style callback function.
 
-The following code illustrates how to create, read, update, and delete a defect using the toolkit in a promise-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its callback-style counterpart.
+### Create an Object
+This example demonstrates creating an object using the callback-style syntax:
+
+```javascript
+restApi.create({
+    type: 'defect', //the type to create
+    data: {
+        Name: 'My Defect' //the data with which to populate the new object
+    },
+    fetch: ['FormattedID'],  //the fields to be returned on the created object
+    scope: {
+        workspace: '/workspace/12345' //optional, only required if creating in non-default workspace
+    },
+    requestOptions: {} //optional additional options to pass through to request
+}, function(error, result) {
+    if(error) {
+        console.log(error);
+    } else {
+        console.log(result.Object);
+    }
+});
+```
+
+### Read an Object
+This example demonstrates reading an object using the promise-style syntax:
+
+```javascript
+restApi.get({
+    ref: objectToRead, //may be a ref ('/defect/1234') or an object with a _ref property
+    fetch: ['FormattedID', 'Name'] //fields to fetch
+    scope: {
+        workspace: '/workspace/12345' //optional, only required if creating in non-default workspace
+    },
+    requestOptions: {} //optional additional options to pass through to request
+}).then(result) {
+    console.log(result.Object);
+}).fail(errors) {
+   console.log(errors);
+});
+```
+
+### Update an Object
+This example demonstrates updating an object using the callback-style syntax:
+
+```javascript
+restApi.update({
+    ref: objectToUpdate, //may be a ref ('/defect/1234') or an object with a _ref property
+    data: {
+        Name: 'My Updated Defect' //the data with which to update the specified object
+    },
+        fetch: ['Name']
+    },
+    fetch: ['FormattedID', 'Name'] //fields to fetch
+    scope: {
+        workspace: '/workspace/12345' //optional, only required if updating in non-default workspace
+    },
+    requestOptions: {} //optional additional options to pass through to request
+}, function(error, result) {
+    if(error) {
+        console.log(error);
+    } else {
+        console.log(result.Object);
+    }
+});
+```
+
+### Delete an Object
+This example demonstrates deleting an object using the promise-style syntax:
+
+```javascript
+restApi.delete({
+    ref: objectToDelete, //may be a ref ('/defect/1234') or an object with a _ref property
+    scope: {
+        workspace: '/workspace/12345' //optional, only required if deleting in non-default workspace
+    },
+    requestOptions: {} //optional additional options to pass through to request
+}).then(result) {
+    console.log(result);
+}).fail(errors) {
+   console.log(errors);
+});
+```
+
+### Query a Type
+
+### Query a Collection
+
+### Utilities
+ 
+### Full Examples
+
+The following code takes the basic operations described above and illustrates how to create, read, update, and delete a defect using the toolkit in a promise-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its callback-style counterpart.
 
 ```javascript
 var rally = require('rally'),
@@ -104,32 +195,50 @@ createDefect()
     .fail(onError);
 ```
 
-The following code illustrates how to query for open defects using the toolkit in a callback-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its promise-style counterpart.
+The following code takes the basic operations described above and illustrates how to query for epic stories and then load the children of the first result using the toolkit in a callback-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its promise-style counterpart.
 
 ```javascript
-var rally = require('rally'),
+var rally = require('..'),
     restApi = rally(),
     queryUtils = rally.util.query;
 
-function queryOpenDefects(callback) {
+function onError(error) {
+    console.log('Failure!', error);
+}
+
+function queryChildren(result) {
     restApi.query({
-        type: 'defect',
+        ref: result.Results[0].Children,
         start: 1,
-        pageSize: 1,
+        limit: Infinity,
+        order: 'Rank',
+        fetch: ['FormattedID', 'Name', 'ScheduleState']
+    }, function(error, result) {
+        if(error) {
+            onError(error);
+        } else {
+            console.log('Success!', result)
+        }
+    });
+}
+
+function queryEpicStories(callback) {
+    restApi.query({
+        type: 'hierarchicalrequirement',
+        start: 1,
+        pageSize: 2,
         limit: 10,
-        order: 'FormattedID',
-        fetch: ['FormattedID', 'Name', 'Priority', 'Severity'],
-        query: queryUtils.where('State', '=', 'Open')
-    }, callback);
+        order: 'Rank',
+        fetch: ['FormattedID', 'Name', 'ScheduleState', 'Children'],
+        query: queryUtils.where('DirectChildrenCount', '>', 0)
+    }, function(error, result) {
+        if(error) {
+            onError(error);
+        } else {
+            callback(result);
+        }
+    });
 }
 
-function processResults(error, result) {
-    if (error) {
-        console.log('Failure!', error);
-    } else {
-        console.log('Success!', result);
-    }
-}
-
-queryOpenDefects(processResults);
+queryEpicStories(queryChildren);
 ```
