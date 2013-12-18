@@ -174,7 +174,7 @@ restApi.query({
 
 ### Utilities
 
-**rally.util.ref** contains methods for working with refs.  As shown in the examples above refs represent the unique address of an object in Rally.  Refs are generally of the form '/type/id' and are either a simple string ('/defect/1234') or an object containing a _ref property ({_ref: '/defect/1234'}).  They may be either relative or fully qualified.
+**rally.util.ref** contains methods for working with refs.  As shown in the examples above refs represent the unique address of an object in Rally.  Refs are generally of the form '/type/id' and are either a simple string - '/defect/1234' - or an object containing a _ref property - {_ref: '/defect/1234'}.  They may be either relative or fully qualified.
 
 ```javascript
 var rally = require('rally'),
