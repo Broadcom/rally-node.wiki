@@ -125,8 +125,52 @@ restApi.delete({
 ```
 
 ### Query a Type
+This example demonstrates how to query for objects using the callback-style syntax:
+
+```javascript
+restApi.query({
+    type: 'hierarchicalrequirement', //the type to query
+    start: 1, //the 1-based start index, defaults to 1
+    pageSize: 2, //the page size (1-200, defaults to 200)
+    limit: 10, //the maximum number of results to return- enables auto paging
+    order: 'Rank', //how to sort the results
+    fetch: ['FormattedID', 'Name', 'ScheduleState', 'Children'], //the fields to retrieve
+    query: queryUtils.where('DirectChildrenCount', '>', 0) //optional filter
+    scope: {
+        workspace: '/workspace/1234' //specify to query entire workspace
+        project: '/project/2345' //specify to query a specific project
+        up: false //true to include parent project results, false otherwise
+        down: true //true to include child project results, false otherwise
+    },
+    requestOptions: {} //optional additional options to pass through to request
+}, function(error, result) {
+    if(error) {
+        console.log(error);
+    } else {
+        console.log(result.Results);
+    }
+});
+```
 
 ### Query a Collection
+This example demonstrates how to query for an object collection using the promise-style syntax:
+
+```javascript
+restApi.query({
+    ref: '/hierarchicalrequirement/1234/defects', //the collection to query- in this case the defects on a particular story
+    start: 1, //the 1-based start index, defaults to 1
+    pageSize: 200, //the page size (1-200, defaults to 200)
+    limit: Infinity, //the maximum number of results to return- enables auto paging
+    order: 'Rank', //how to sort the results
+    fetch: ['FormattedID', 'Name', 'State'], //the fields to retrieve
+    query: queryUtils.where('State', '<', 'Closed') //optional filter
+    requestOptions: {} //optional additional options to pass through to request
+}).then(function(result) {
+    console.log(result);
+}).fail(function(errors) {
+   console.log(errors);
+});
+```
 
 ### Utilities
 
@@ -233,7 +277,7 @@ createDefect()
 The following code takes the basic operations described above and illustrates how to query for epic stories and then load the children of the first result using the toolkit in a callback-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its promise-style counterpart.
 
 ```javascript
-var rally = require('..'),
+var rally = require('rally'),
     restApi = rally(),
     queryUtils = rally.util.query;
 
