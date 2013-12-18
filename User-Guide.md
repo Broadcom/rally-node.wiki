@@ -75,9 +75,9 @@ restApi.get({
         workspace: '/workspace/12345' //optional, only required if creating in non-default workspace
     },
     requestOptions: {} //optional additional options to pass through to request
-}).then(result) {
+}).then(function(result) {
     console.log(result.Object);
-}).fail(errors) {
+}).fail(function(errors) {
    console.log(errors);
 });
 ```
@@ -117,9 +117,9 @@ restApi.delete({
         workspace: '/workspace/12345' //optional, only required if deleting in non-default workspace
     },
     requestOptions: {} //optional additional options to pass through to request
-}).then(result) {
+}).then(function(result) {
     console.log(result);
-}).fail(errors) {
+}).fail(function(errors) {
    console.log(errors);
 });
 ```
