@@ -129,7 +129,42 @@ restApi.delete({
 ### Query a Collection
 
 ### Utilities
+
+**rally.util.ref** contains methods for working with refs.  As shown in the examples above refs represent the unique address of an object in Rally.  Refs are generally of the form '/type/id' and are either a simple string ('/defect/1234') or an object containing a _ref property ({_ref: '/defect/1234'}).  They may be either relative or fully qualified.
+
+```javascript
+var rally = require('rally'),
+    refUtils = rally.util.ref;
+
+    //get a relative ref - returns /defect/1234
+    var relativeRef = refUtils.getRelative('https://rally1.rallydev.com/slm/webservice/v2.0/defect/1234');
+    
+    //get the type from a ref - returns defect
+    var type = refUtils.getType({_ref: '/defect/1234'});
+
+    //get the id from a ref - returns 1234
+    var id = refUtils.getId('/defect/1234');
+```
+
+**rally.util.query** contains methods which simplify the building of complex queries in the Rally Web Services API's query syntax.  This utility is most often used in conjunction with the toolkit's query method.
  
+```javascript
+var rally = require('rally'),
+    queryUtils = rally.util.query;
+
+    //build a simple query
+    var query = queryUtils.where('ScheduleState', '<', 'Accepted');
+
+    //and 
+    query = query.and('Owner', '=', '/user/1234');
+
+    //or
+    query = query.or('Name', 'contains', 'Foo');
+
+    //toQueryString - returns (((ScheduleState < Accepted) AND (Owner = /user/1234)) OR (Name contains Foo))
+    var queryString = query.toQueryString()
+```
+
 ### Full Examples
 
 The following code takes the basic operations described above and illustrates how to create, read, update, and delete a defect using the toolkit in a promise-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its callback-style counterpart.
