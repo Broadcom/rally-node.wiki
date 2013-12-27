@@ -13,4 +13,4 @@ npm test
 ###Continuous Integration
 
 The module uses Travis for its CI builds.  Current status is displayed in the README.md for the repo.  
-More detailed info is available here: https://travis-ci.org/krmorse/rally-node
+More detailed info is available here: https://travis-ci.org/RallyTools/rally-node
