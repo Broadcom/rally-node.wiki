@@ -39,7 +39,7 @@ var rally = require('rally'),
 
 Most of the parameters above have sane defaults and may be omitted.  The requestOptions will be passed through to the excellent [request](https://github.com/mikeal/requesthttps://github.com/mikeal/request) module, which is used internally for all underlying i/o.
 
-The toolkit exposes create, get, update, delete and query methods for interacting with Rally.  All methods return promises and also accept a standard node-style callback function.
+The toolkit exposes create, get, update, del and query methods for interacting with Rally.  All methods return promises and also accept a standard node-style callback function.
 
 ### Create an Object
 This example demonstrates creating an object using the callback-style syntax:
@@ -111,7 +111,7 @@ restApi.update({
 This example demonstrates deleting an object using the promise-style syntax:
 
 ```javascript
-restApi.delete({
+restApi.del({
     ref: objectToDelete, //may be a ref ('/defect/1234') or an object with a _ref property
     scope: {
         workspace: '/workspace/12345' //optional, only required if deleting in non-default workspace
@@ -253,7 +253,7 @@ function updateDefect(result) {
 function deleteDefect(result) {
     console.log('Defect updated:', result.Object.Name);
     console.log('Deleting defect...');
-    return restApi.delete({
+    return restApi.del({
         ref: result.Object
     });
 }
