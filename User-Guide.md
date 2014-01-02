@@ -70,7 +70,7 @@ This example demonstrates reading an object using the promise-style syntax:
 ```javascript
 restApi.get({
     ref: objectToRead, //may be a ref ('/defect/1234') or an object with a _ref property
-    fetch: ['FormattedID', 'Name'] //fields to fetch
+    fetch: ['FormattedID', 'Name'], //fields to fetch
     scope: {
         workspace: '/workspace/12345' //optional, only required if creating in non-default workspace
     },
