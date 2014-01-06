@@ -91,7 +91,7 @@ restApi.update({
     data: {
         Name: 'My Updated Defect' //the data with which to update the specified object
     },
-    fetch: ['FormattedID', 'Name'] //fields to fetch
+    fetch: ['FormattedID', 'Name'], //fields to fetch
     scope: {
         workspace: '/workspace/12345' //optional, only required if updating in non-default workspace
     },
@@ -133,7 +133,7 @@ restApi.query({
     limit: 10, //the maximum number of results to return- enables auto paging
     order: 'Rank', //how to sort the results
     fetch: ['FormattedID', 'Name', 'ScheduleState', 'Children'], //the fields to retrieve
-    query: queryUtils.where('DirectChildrenCount', '>', 0) //optional filter
+    query: queryUtils.where('DirectChildrenCount', '>', 0), //optional filter
     scope: {
         workspace: '/workspace/1234' //specify to query entire workspace
         project: '/project/2345' //specify to query a specific project
@@ -161,7 +161,7 @@ restApi.query({
     limit: Infinity, //the maximum number of results to return- enables auto paging
     order: 'Rank', //how to sort the results
     fetch: ['FormattedID', 'Name', 'State'], //the fields to retrieve
-    query: queryUtils.where('State', '<', 'Closed') //optional filter
+    query: queryUtils.where('State', '<', 'Closed'), //optional filter
     requestOptions: {} //optional additional options to pass through to request
 }).then(function(result) {
     console.log(result);
@@ -209,7 +209,7 @@ var rally = require('rally'),
 
 ### Full Examples
 
-The following code takes the basic operations described above and illustrates how to create, read, update, and delete a defect using the toolkit in a promise-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its callback-style counterpart.
+The following code takes the basic operations described above and illustrates how to create, read, update, and delete a defect using the toolkit in a promise-based style.  This code is also available in the [examples](https://github.com/rallytools/rally-node/tree/master/examples/) directory, along with its callback-style counterpart.
 
 ```javascript
 var rally = require('rally'),
@@ -272,7 +272,7 @@ createDefect()
     .fail(onError);
 ```
 
-The following code takes the basic operations described above and illustrates how to query for epic stories and then load the children of the first result using the toolkit in a callback-based style.  This code is also available in the [examples](https://github.com/krmorse/rally-node/tree/master/examples/) directory, along with its promise-style counterpart.
+The following code takes the basic operations described above and illustrates how to query for epic stories and then load the children of the first result using the toolkit in a callback-based style.  This code is also available in the [examples](https://github.com/rallytools/rally-node/tree/master/examples/) directory, along with its promise-style counterpart.
 
 ```javascript
 var rally = require('rally'),
