@@ -31,7 +31,7 @@ var rally = require('rally'),
                 'X-RallyIntegrationName': 'My cool node.js program',  //while optional, it is good practice to
                 'X-RallyIntegrationVendor': 'My company',             //provide this header information
                 'X-RallyIntegrationVersion': '1.0'                    
-            },
+            }
             //any additional request options (proxy options, timeouts, etc.)     
         }
     });
