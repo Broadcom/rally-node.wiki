@@ -37,7 +37,7 @@ var rally = require('rally'),
     });
 ```
 
-Most of the parameters above have sane defaults and may be omitted.  The requestOptions will be passed through to the excellent [request](https://github.com/mikeal/requesthttps://github.com/mikeal/request) module, which is used internally for all underlying i/o.
+Most of the parameters above have sane defaults and may be omitted.  The requestOptions will be passed through to the excellent [request](https://github.com/mikeal/request) module, which is used internally for all underlying i/o.
 
 The toolkit exposes create, get, update, del and query methods for interacting with Rally.  All methods return promises and also accept a standard node-style callback function.
 
