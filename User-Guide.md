@@ -91,8 +91,6 @@ restApi.update({
     data: {
         Name: 'My Updated Defect' //the data with which to update the specified object
     },
-        fetch: ['Name']
-    },
     fetch: ['FormattedID', 'Name'] //fields to fetch
     scope: {
         workspace: '/workspace/12345' //optional, only required if updating in non-default workspace
