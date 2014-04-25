@@ -22,8 +22,9 @@ To get started simply require the rally module and instantiate it with your opti
 ```javascript
 var rally = require('rally'),
     restApi = rally({
-        user: 'userName', //defaults to process.env.RALLY_USERNAME
-        pass: 'password', //defaults to process.env.RALLY_PASSWORD
+        user: 'userName', //required if no api key, defaults to process.env.RALLY_USERNAME
+        pass: 'password', //required if no api key, defaults to process.env.RALLY_PASSWORD
+        apiKey: '_12fj83fjk...', //preferred, required if no user/pass, defaults to process.env.RALLY_API_KEY
         apiVersion: 'v2.0', //this is the default and may be omitted
         server: 'https://rally1.rallydev.com',  //this is the default and may be omitted
         requestOptions: {
