@@ -306,7 +306,7 @@ function queryEpicStories(callback) {
         start: 1,
         pageSize: 2,
         limit: 10,
-        order: 'Rank',
+        order: 'DragAndDropRank',
         fetch: ['FormattedID', 'Name', 'ScheduleState', 'Children'],
         query: queryUtils.where('DirectChildrenCount', '>', 0)
     }, function(error, result) {
