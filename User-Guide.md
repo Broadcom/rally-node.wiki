@@ -73,7 +73,7 @@ restApi.get({
     ref: objectToRead, //may be a ref ('/defect/1234') or an object with a _ref property
     fetch: ['FormattedID', 'Name'], //fields to fetch
     scope: {
-        workspace: '/workspace/12345' //optional, only required if creating in non-default workspace
+        workspace: '/workspace/12345' //optional, only required if reading in non-default workspace
     },
     requestOptions: {} //optional additional options to pass through to request
 }).then(function(result) {
