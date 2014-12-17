@@ -171,6 +171,46 @@ restApi.query({
 });
 ```
 
+### Add to a Collection
+This example demonstrates how to add two defects to a story's Defects collection using the promise-style syntax:
+
+```javascript
+restApi.add({
+    ref: '/hierarchicalrequirement/1234', //the object which owns the collection- in this case the parent story
+    collection: 'Defects', //the name of the collection being added to
+    data: [
+        {_ref: '/defect/2345'}, //add this existing defect
+        {Name: 'New Defect'} //add a new defect
+    ],
+    fetch: ['FormattedID', 'Name', 'State'], //the fields to retrieve in the results
+    requestOptions: {} //optional additional options to pass through to request
+}).then(function(result) {
+    console.log(result);
+}).fail(function(errors) {
+   console.log(errors);
+});
+```
+
+### Remove from a Collection
+This example demonstrates how to remove two defects from a story's Defects collection using the callback-style syntax:
+
+```javascript
+restApi.remove({
+    ref: '/hierarchicalrequirement/1234', //the object which owns the collection- in this case the parent story
+    collection: 'Defects', //the name of the collection being added to
+    data: [
+        {_ref: '/defect/2345'}, //remove this defect
+    ],
+    requestOptions: {} //optional additional options to pass through to request
+}, function(error, result) {
+    if(error) {
+        console.log(error);
+    } else {
+        console.log(result.Results);
+    }
+});
+```
+
 ### Utilities
 
 **rally.util.ref** contains methods for working with refs.  As shown in the examples above refs represent the unique address of an object in Rally.  Refs are generally of the form '/type/id' and are either a simple string ('/defect/1234')  or an object containing a \_ref property ({_ref: '/defect/1234'}).  They may be either relative or fully qualified.
