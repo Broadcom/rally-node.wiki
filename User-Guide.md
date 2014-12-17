@@ -11,7 +11,7 @@ npm install rally
 or  
 ```
 "dependencies": {
-    "rally": "0.1.x"
+    "rally": "0.2.x"
 }
 ```
 
