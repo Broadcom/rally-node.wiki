@@ -206,7 +206,7 @@ restApi.remove({
     if(error) {
         console.log(error);
     } else {
-        console.log(result.Results);
+        console.log(result);
     }
 });
 ```
