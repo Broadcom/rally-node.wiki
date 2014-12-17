@@ -192,7 +192,7 @@ restApi.add({
 ```
 
 ### Remove from a Collection
-This example demonstrates how to remove two defects from a story's Defects collection using the callback-style syntax:
+This example demonstrates how to remove a defect from a story's Defects collection using the callback-style syntax:
 
 ```javascript
 restApi.remove({
